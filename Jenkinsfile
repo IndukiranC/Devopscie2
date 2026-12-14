@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "C:\\Program Files\\Apache\\Maven\\apache-maven-3.9.11\\bin;${env.PATH}"
+    }
+
     stages {
         stage('SCM Synchronization') {
             steps {
@@ -18,25 +22,18 @@ pipeline {
 
         stage('Compilation & Automated Testing') {
             steps {
-                echo '⚙️ Compiling class layers and verifying test logic stability...'
-                bat 'mvn clean package'
-            }
-            post {
-                always {
-                    echo '📊 Publishing Unit Test trends to Jenkins Dashboard...'
-                    junit '**/target/surefire-reports/*.xml'
-                }
+                echo '🧪 Compiling and running automated tests...'
+                bat 'mvn clean test'
             }
         }
     }
 
     post {
         success {
-            echo '✅ CI Pipeline completed flawlessly! Code stability confirmed.'
+            echo '✅ CI Pipeline passed! All tests succeeded.'
         }
         failure {
             echo '❌ CI Pipeline broken. Check console logs for build failures or breaking test regressions.'
         }
     }
 }
-
