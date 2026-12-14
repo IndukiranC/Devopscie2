@@ -1,51 +1,65 @@
 package com.example.DevopCIE2;
-import java.util.Scanner;
+
+import java.util.Random;
 
 public class SimpleCalculator {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter first number: ");
-        double num1 = scanner.nextDouble();
+    // 1. Security Hotspot (java:S2068): Hardcoded credentials
+    private static final String DB_PASSWORD = "AdminPassword@12345";
 
-        System.out.print("Enter an operator (+, -, *, /): ");
-        char operator = scanner.next().charAt(0);
+    // 2. Code Smell (java:S1068): Unused private field
+    private int unusedCounter = 42;
 
-        System.out.print("Enter second number: ");
-        double num2 = scanner.nextDouble();
+    // 3. Code Smell (java:S1104): Public mutable field
+    public String publicConfig = "DEFAULT";
 
-        double result;
+    public int add(int a, int b) {
+        // 4. Code Smell (java:S1481): Unused local variable
+        int tempValue = a + b;
 
-        switch (operator) {
-            case '+':
-                result = num1 + num2;
-                System.out.printf("%.2f + %.2f = %.2f%n", num1, num2, result);
-                break;
+        // 5. Code Smell (java:S106): Standard output used instead of a logger
+        System.out.println("Adding numbers: " + a + " + " + b);
 
-            case '-':
-                result = num1 - num2;
-                System.out.printf("%.2f - %.2f = %.2f%n", num1, num2, result);
-                break;
+        return a + b;
+    }
 
-            case '*':
-                result = num1 * num2;
-                System.out.printf("%.2f * %.2f = %.2f%n", num1, num2, result);
-                break;
+    public int subtract(int a, int b) {
+        // 6. Code Smell (java:S1854): Dead store (overwritten before read)
+        int diff = 999;
+        diff = a - b;
+        return diff;
+    }
 
-            case '/':
-                if (num2 != 0) {
-                    result = num1 / num2;
-                    System.out.printf("%.2f / %.2f = %.2f%n", num1, num2, result);
-                } else {
-                    System.out.println("Error: Cannot divide by zero.");
-                }
-                break;
-
-            default:
-                System.out.println("Error: Invalid operator.");
-                break;
+    public int multiply(int a, int b) {
+        // 7. Code Smell (java:S1125): Redundant boolean literal comparison
+        boolean flag = true;
+        if (flag == true) {
+            return a * b;
         }
+        return 0;
+    }
 
-        scanner.close();
+    public double divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("Division by zero is not allowed.");
+        }
+        return (double) a / b;
+    }
+
+    // 8. Bug (java:S1764): Identical expressions on both sides of '=='
+    public boolean checkEquality(int value) {
+        return value == value;
+    }
+
+    // 9. Bug (java:S2259): Guaranteed NullPointerException dereference
+    public int triggerNullBug() {
+        String text = null;
+        return text.length();
+    }
+
+    // 10. Security Hotspot (java:S2245): Insecure pseudorandom number generator
+    public int generateToken() {
+        Random random = new Random();
+        return random.nextInt();
     }
 }
